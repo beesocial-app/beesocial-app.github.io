@@ -5,19 +5,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-laofJVV9Dx51CZVi7n/O5cLRjsfLGl9usqJkN4Ndoyo='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tweak: change your feed, change your life</title>
-  <meta name="description" content="A free iPhone app that allows you to modify social media, giving you control over the content and layout of your feed. Works on Instagram and YouTube today. It never sees your login or anything you look at.">
+  <title>Tweak: the world's best social media content blocker</title>
+  <meta name="description" content="A free content blocker for Instagram and YouTube on iPhone. It keeps your friends' posts, messages and subscriptions, and blocks the Explore page, suggested Reels, Shorts and adverts. Apple's Settings shows Tweak can't read any web page.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Change your feed. Change your life.">
-  <meta property="og:description" content="Tweak is a free iPhone app that allows you to modify social media, giving you control over the content and layout of your feed.">
-  <meta property="og:image" content="https://tweaksocialmedia.co.uk/img/share.png">
+  <meta property="og:title" content="The world's best social media content blocker.">
+  <meta property="og:description" content="Keep your friends on Instagram and your subscriptions on YouTube. Block the Explore page, suggested Reels, Shorts and adverts. A private content blocker for iPhone, free.">
+  <meta property="og:image" content="https://tweaksocialmedia.co.uk/img/share.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=29">
   <script>
     // The headline waits for its typeface, then rises into place. If anything
     // goes wrong it shows anyway after a moment, and without scripts it never hides.
@@ -28,156 +28,278 @@
       setTimeout(go, 1200);
     })(document.documentElement);
   </script>
-  <script defer src="script.js?v=23"></script>
+  <script defer src="script.js?v=26"></script>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
     <a class="logo" href="./"><img src="img/logo.png" alt="tweak" width="480" height="120"></a>
-    <p class="kicker late" style="--d:0.1s">The world's best feed editor</p>
     <div class="hero-body">
-      <h1 aria-label="Change your feed. Change your life."><span aria-hidden="true"><span class="line"><span class="w" style="--i:0"><span>Change</span></span> <span class="w" style="--i:1"><span>your</span></span> <span class="w" style="--i:2"><span>feed.</span></span></span> <em class="line"><span class="w" style="--i:4"><span>Change</span></span> <span class="w" style="--i:5"><span>your</span></span> <span class="w" style="--i:6"><span>life.</span></span></em></span></h1>
-      <p class="lead late" style="--d:0.8s">A free iPhone app that allows you to modify social media, giving you control over the content and layout of your feed.</p>
+      <h1 aria-label="The world's best social media content blocker."><span aria-hidden="true"><span class="line"><span class="w" style="--i:0"><span>The</span></span> <span class="w" style="--i:1"><span>world's</span></span> <span class="w" style="--i:2"><span>best</span></span> <span class="w" style="--i:3"><span>social</span></span> <span class="w" style="--i:4"><span>media</span></span></span> <em class="line"><span class="w" style="--i:6"><span>content</span></span> <span class="w" style="--i:7"><span>blocker.</span></span></em></span></h1>
+      <p class="lead late" style="--d:0.85s">Tweak removes the Explore page, suggested Reels, Shorts and suggested videos from Instagram and YouTube on iPhone, without seeing your login or anything you look at. Friends' posts, stories, messages and subscriptions stay. Free in beta for iOS 18 or later.</p>
       <p class="cta late" style="--d:0.95s"><a class="button" href="https://testflight.apple.com/join/MtZmARmG"><span>Join the free beta</span></a></p>
-      <p class="fine late" style="--d:1.05s">Works on Instagram and YouTube today. In beta on TestFlight, for iPhone with iOS 18 or later.</p>
+      <ul class="points late" style="--d:1.05s">
+        <li><a href="#why">Why a content blocker beats deleting social media</a></li>
+        <li><a href="#keep">What Tweak blocks on social media</a></li>
+        <li><a href="#best">Why Tweak</a></li>
+        <li><a href="#what">How Tweak works</a></li>
+      </ul>
     </div>
   </div>
 </header>
 
-<!-- The one idea again, running across the page. It says nothing new, so screen readers skip it. -->
+<!-- What Tweak blocks, running across the page. The list is given in full below, so screen readers skip it. -->
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>A few tweaks can make all the difference</span><i></i>
-    <span>A few tweaks can make all the difference</span><i></i>
-    <span>A few tweaks can make all the difference</span><i></i>
-    <span>A few tweaks can make all the difference</span><i></i>
+    <span>No Explore page</span><i></i>
+    <span>No suggested Reels</span><i></i>
+    <span>No Shorts</span><i></i>
+    <span>No adverts</span><i></i>
+    <span>No Explore page</span><i></i>
+    <span>No suggested Reels</span><i></i>
+    <span>No Shorts</span><i></i>
+    <span>No adverts</span><i></i>
+    <span>No Explore page</span><i></i>
+    <span>No suggested Reels</span><i></i>
+    <span>No Shorts</span><i></i>
+    <span>No adverts</span><i></i>
+    <span>No Explore page</span><i></i>
+    <span>No suggested Reels</span><i></i>
+    <span>No Shorts</span><i></i>
+    <span>No adverts</span><i></i>
   </div>
 </div>
 
 <main>
-  <section class="where" id="where">
+  <!-- 1. The argument. Instagram and YouTube matter to people; some named features in them are
+       built to keep you scrolling; a content blocker removes those features and nothing else.
+       Every title on this page has to make sense read on its own, by someone who has never
+       heard of Tweak: name the real thing (Reels, the Explore page), never "the parts". -->
+  <section class="why" id="why" data-stop="Why a content blocker">
     <div class="wrap">
-      <div class="today">
-        <h2 class="label">Works on today</h2>
-        <!-- The names are Tweak's own type, not the sites' logos, which can't be used without their permission. -->
-        <ul class="now" data-in>
-          <li style="--i:0"><span class="tag">Instagram</span></li>
-          <li style="--i:1"><span class="tag">YouTube</span></li>
-        </ul>
-      </div>
-      <div class="later">
-        <h2 class="label">Planned next</h2>
-        <ul class="soon">
-          <li data-in style="--i:0">Snapchat</li>
-          <li data-in style="--i:1">TikTok</li>
-          <li data-in style="--i:2">LinkedIn</li>
-          <li data-in style="--i:3">X</li>
-        </ul>
-        <p class="note" data-in style="--i:4">These are next in line. Tweak doesn't work on them yet.</p>
-      </div>
+      <h2 class="label">Why a content blocker</h2>
+      <h2 class="big" data-rise>Instagram isn't bad. Some of its features are.</h2>
+      <p class="lead" data-in>People talk about social media as if it were one thing, either good or bad for you. It is a mix. Instagram is where you see what your friends are doing, message them and get invited to the party on Saturday, and for most of us that is too useful to give up. But some features in it are there only to keep you scrolling. A content blocker removes those features and leaves the rest of Instagram alone. The same goes for YouTube.</p>
+
+      <h3 class="sub" data-in>What actually keeps you scrolling.</h3>
+      <ul class="traps">
+        <li data-in style="--i:0"><h4>The Explore page</h4><p>An endless page of posts from strangers, placed directly under Search, one of the most useful features in Instagram.</p></li>
+        <li data-in style="--i:1"><h4>Reels lined up one after another</h4><p>Open one Reel that a friend sent you, and Instagram has the next one ready from someone you have never heard of.</p></li>
+        <li data-in style="--i:2"><h4>The next video starting by itself</h4><p>On YouTube, another video begins as soon as yours ends, and a list of more sits under every video.</p></li>
+      </ul>
+      <p class="lead" data-in>These three exist to keep you there longer than you planned. Even if you never tap an advert, Instagram and YouTube are paid just for showing it to you, so every extra minute you scroll is worth money to them.</p>
+
+      <h3 class="sub" data-in>Why deleting the app and setting time limits fail.</h3>
+      <p class="sub-lead" data-in>People try different solutions. Here are two common ones, and the one we think works best.</p>
+      <ol class="ways">
+        <li class="way" data-in style="--i:0"><h4>Delete the Instagram app</h4><p>It works until you need Instagram again. The party invitation, the group chat or a friend's message is there, so you download the app, and everything you deleted it to avoid comes back with it.</p></li>
+        <li class="way" data-in style="--i:1"><h4>Set a time limit</h4><p>A time limit counts minutes. It treats an hour of messaging friends the same as an hour of Reels, and every Reel is still there when you open Instagram. When the limit runs out, <b>Ignore Limit</b> is one tap away.</p></li>
+        <li class="way best" data-in style="--i:2"><h4>Use a content blocker</h4><p>A content blocker removes the features you choose from Instagram and YouTube, and leaves everything else working. Your friends' posts and messages are still there. The Explore page and the queue of Reels are gone, so there is nothing to scroll.</p></li>
+      </ol>
+
+      <ul class="facts">
+        <li data-in style="--i:0"><h3>You keep everything you like about Instagram</h3><p>Your friends' posts, stories, messages and Search all work as before. So do your YouTube subscriptions.</p></li>
+        <li data-in style="--i:1"><h3>You don't need self-control</h3><p>You can't scroll through Reels that aren't there. You block a feature once, and after that there is no limit to ignore and no reminder to dismiss.</p></li>
+        <li data-in style="--i:2"><h3>You choose which features to block</h3><p>Block suggested Reels and keep Reels from friends. Block adverts and keep everything else. Each feature has its own switch.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="choose" id="keep">
+  <!-- 2. What Tweak blocks. The list you can tap comes first, then two examples and every switch. -->
+  <section class="choose" id="keep" data-stop="What Tweak blocks">
     <div class="wrap">
       <h2 data-reveal>At its best, social media brings us closer to the people we care about.</h2>
-      <p class="lead" data-in>Tweak keeps that part. The rest is your choice: tap anything below to keep it, or take it out again.</p>
+      <p class="lead" data-in>Tweak keeps your friends' posts, stories and messages. Everything in the first list can be blocked: tap one to switch it.</p>
 
       <div class="lists">
         <div class="out">
-          <h3 class="label">Take out</h3>
+          <h3 class="label">Tweak can block</h3>
           <ul class="words">
-            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Ads</span></button></li>
-            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Suggested posts</span></button></li>
-            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Suggested Reels</span></button></li>
-            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Shorts</span></button></li>
+            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">The Explore page</span></button></li>
             <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Suggested videos</span></button></li>
+            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Suggested Reels</span></button></li>
+            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Suggested posts</span></button></li>
+            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Shorts</span></button></li>
+            <li><button class="cut" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="t">Adverts</span></button></li>
           </ul>
-          <p class="hint">Each of these is a switch in the app. Tap one here to try it.</p>
+          <p class="hint">Each of these is a switch in Tweak. Tap one here to try it.</p>
         </div>
         <div class="keep">
-          <h3 class="label">Keep</h3>
+          <h3 class="label">Tweak keeps</h3>
           <ul class="words">
-            <li data-in style="--i:0">Your friends</li>
+            <li data-in style="--i:0">Friends' posts</li>
             <li data-in style="--i:1">Stories</li>
             <li data-in style="--i:2">Messages</li>
-            <li data-in style="--i:3">Subscriptions</li>
-            <li data-in style="--i:4">Search</li>
+            <li data-in style="--i:3">Search</li>
+            <li data-in style="--i:4">Subscriptions</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="how" id="how">
+  <!-- 2, continued. Two examples with a drawing each, then every switch. No second introduction:
+       the list above has already said what Tweak blocks. -->
+  <section class="small" id="small">
     <div class="wrap">
-      <h2 data-rise>How it works</h2>
-      <p class="lead" data-in>Tweak is a filter for Safari. Here's what that means, with Instagram as the example.</p>
-      <ol class="flow">
-        <li class="panel" data-in style="--i:0">
-          <span class="n" aria-hidden="true">1</span>
-          <div class="panel-text">
-            <h3>Tweak takes out the ads, suggested posts and short videos.</h3>
-            <p>When a site opens in Safari, Instagram for example, those parts are simply missing. Everything else is exactly as it was.</p>
-          </div>
+      <h2 class="label">What each switch blocks</h2>
+      <h2 class="big" data-rise>Tweak removes distractions with surgical precision.</h2>
+      <p class="lead" data-in>Each switch takes out one thing and leaves everything around it working. Here is one example from Instagram and one from YouTube.</p>
+
+      <div class="features">
+        <article class="feature" data-in style="--i:0">
+          <p class="site">Instagram</p>
+          <h3>No Explore page.</h3>
+          <p>Search still works, so you can find any friend or account, but the endless grid of recommended posts underneath it is gone. Nothing to fall into on the way to a friend's profile.</p>
           <svg class="pic" viewBox="0 0 320 236" aria-hidden="true">
-          <rect class="card" x="4" y="4" width="312" height="38" rx="9"/>
-          <circle class="dot" cx="26" cy="23" r="9"/>
-          <rect class="namebar" x="44" y="14" width="58" height="7" rx="3.5"/>
-          <rect class="capbar" x="44" y="26" width="120" height="7" rx="3.5"/>
-          <rect class="thumb" x="254" y="10" width="54" height="26" rx="5"/>
-          <rect class="ghost" x="4" y="52" width="312" height="38" rx="9"/>
-          <text x="22" y="76" class="ghost-label">Ad</text>
-          <rect class="sw-on" x="262" y="61" width="40" height="20" rx="10"/>
-          <circle class="sw-knob" cx="292" cy="71" r="7"/>
-          <rect class="card" x="4" y="100" width="312" height="38" rx="9"/>
-          <circle class="dot" cx="26" cy="119" r="9"/>
-          <rect class="namebar" x="44" y="110" width="58" height="7" rx="3.5"/>
-          <rect class="capbar" x="44" y="122" width="120" height="7" rx="3.5"/>
-          <rect class="thumb" x="254" y="106" width="54" height="26" rx="5"/>
-          <rect class="ghost" x="4" y="148" width="312" height="38" rx="9"/>
-          <text x="22" y="172" class="ghost-label">Suggested post</text>
-          <rect class="sw-on" x="262" y="157" width="40" height="20" rx="10"/>
-          <circle class="sw-knob" cx="292" cy="167" r="7"/>
-          <rect class="card" x="4" y="196" width="312" height="38" rx="9"/>
-          <circle class="dot" cx="26" cy="215" r="9"/>
-          <rect class="namebar" x="44" y="206" width="58" height="7" rx="3.5"/>
-          <rect class="capbar" x="44" y="218" width="120" height="7" rx="3.5"/>
-          <rect class="thumb" x="254" y="202" width="54" height="26" rx="5"/>
+            <rect class="card" x="4" y="4" width="312" height="40" rx="20"/>
+            <circle class="glass" cx="28" cy="24" r="7"/><path class="glass" d="M33 29 l6 6"/>
+            <text x="48" y="29" class="ghost-label">Search</text>
+            <rect class="ghost" x="4" y="56" width="312" height="176" rx="9"/>
+            <rect class="cell" x="18" y="100" width="88" height="56" rx="5"/><rect class="cell" x="116" y="100" width="88" height="56" rx="5"/><rect class="cell" x="214" y="100" width="88" height="56" rx="5"/>
+            <rect class="cell" x="18" y="164" width="88" height="56" rx="5"/><rect class="cell" x="116" y="164" width="88" height="56" rx="5"/><rect class="cell" x="214" y="164" width="88" height="56" rx="5"/>
+            <text x="20" y="82" class="ghost-label">Explore grid</text>
+            <rect class="sw-on" x="262" y="66" width="40" height="20" rx="10"/>
+            <circle class="sw-knob" cx="292" cy="76" r="7"/>
           </svg>
-        </li>
-        <li class="panel" data-in style="--i:1">
-          <span class="n" aria-hidden="true">2</span>
-          <div class="panel-text">
-            <h3>You open the site from a new icon on your Home Screen.</h3>
-            <p>It's the site's own website, Instagram's in this case, and it looks and works just like the app.</p>
-          </div>
-          <svg class="pic" viewBox="0 0 320 196" aria-hidden="true">
-          <rect class="icon" x="20" y="14" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="32" y="78" width="32" height="7" rx="3.5"/>
-          <rect class="icon-new" x="96" y="14" width="56" height="56" rx="14"/>
-          <text x="124" y="86" class="icon-label" text-anchor="middle">Instagram</text>
-          <rect class="icon" x="172" y="14" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="184" y="78" width="32" height="7" rx="3.5"/>
-          <rect class="icon" x="248" y="14" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="260" y="78" width="32" height="7" rx="3.5"/>
-          <rect class="icon" x="20" y="106" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="32" y="170" width="32" height="7" rx="3.5"/>
-          <rect class="icon" x="96" y="106" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="108" y="170" width="32" height="7" rx="3.5"/>
-          <rect class="icon" x="172" y="106" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="184" y="170" width="32" height="7" rx="3.5"/>
-          <rect class="icon" x="248" y="106" width="56" height="56" rx="14"/>
-          <rect class="namebar" x="260" y="170" width="32" height="7" rx="3.5"/>
+        </article>
+        <article class="feature" data-in style="--i:1">
+          <p class="site">YouTube</p>
+          <h3>No suggested videos.</h3>
+          <p>Watch the video you came for. The list of videos under it, and the suggestions that appear when it ends, are gone, so one video stays one video.</p>
+          <svg class="pic" viewBox="0 0 320 236" aria-hidden="true">
+            <rect class="player" x="4" y="4" width="312" height="118" rx="9"/>
+            <path class="play" d="M148 46 L176 63 L148 80 Z"/>
+            <rect class="namebar" x="4" y="134" width="210" height="9" rx="4.5"/>
+            <rect class="capbar" x="4" y="150" width="130" height="7" rx="3.5"/>
+            <rect class="ghost" x="4" y="170" width="312" height="62" rx="9"/>
+            <text x="20" y="206" class="ghost-label">Suggested videos</text>
+            <rect class="sw-on" x="262" y="191" width="40" height="20" rx="10"/>
+            <circle class="sw-knob" cx="292" cy="201" r="7"/>
           </svg>
-        </li>
-        <li class="panel wide" data-in style="--i:2">
-          <span class="n" aria-hidden="true">3</span>
-          <div class="panel-text">
-            <h3>Here's the difference.</h3>
-            <p>The same feed, with and without Tweak. On the left, a sponsored post slipped in after your friend's, and a Reels tab in the bar. On the right, no ads, no suggested posts and no Reels tab.</p>
+        </article>
+      </div>
+
+      <div class="all">
+        <h3 class="sub" data-in>Every blocked feature has its own switch.</h3>
+        <p class="sub-lead" data-in>Switch on only the ones you want blocked. You can change them at any time in Tweak.</p>
+        <div class="sites">
+          <div class="site-list" data-in style="--i:0">
+            <h4>Instagram</h4>
+            <ul>
+              <li><b>Explore grid.</b> The recommended posts under Search. Search itself stays.</li>
+              <li><b>Suggested Reels.</b> The Reels tab, and Reels from accounts you don't follow, including the ones Instagram lines up after a Reel a friend sends you. Reels from people you follow still play.</li>
+              <li><b>Suggested posts.</b> Posts from accounts you don't follow, placed between your friends' posts.</li>
+              <li><b>Adverts.</b> Sponsored posts among your friends' posts, and adverts in stories.</li>
+            </ul>
           </div>
+          <div class="site-list" data-in style="--i:1">
+            <h4>YouTube</h4>
+            <ul>
+              <li><b>Suggested videos.</b> The videos YouTube picks for its Home tab, the videos listed under the one you're watching, and the suggestions when it ends. Subscriptions, search and channels stay.</li>
+              <li><b>Shorts.</b> The Shorts tab, and every Short in lists, search and channels.</li>
+              <li><b>Adverts on the page.</b> Sponsored videos in lists and search, the advert under the player and banners over the video.</li>
+              <li><b>Adverts in the video.</b> The adverts that play before a video starts and part-way through it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="fresh" data-in>
+        <h3>Tweak is kept up to date as Instagram and YouTube change.</h3>
+        <p>Tweak works from a list of rules, one for each thing it blocks. Instagram and YouTube change their websites all the time, so a rule that worked last week can stop working overnight. We check every rule against the real websites every day and test each change before it goes out. Fixes for Instagram reach your phone without waiting for an app update.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Why this content blocker: it can't see anything, and it opens from the Home Screen.
+       The two sections after this one are its two reasons in full. -->
+  <section class="best" id="best" data-stop="Why Tweak">
+    <div class="wrap">
+      <h2 class="label">Why Tweak</h2>
+      <h2 class="big" data-rise>Private by design. One tap to use.</h2>
+      <p class="lead" data-in>Plenty of apps block Reels. Most show Instagram inside themselves, so you log in through them, and others run their own code on the pages you open. Tweak does neither.</p>
+      <ol class="reasons">
+        <li data-in style="--i:0"><a href="#private"><b>Private.</b>Tweak can't see anything you do on Instagram or YouTube, and your iPhone's Settings says so in Apple's own words.</a></li>
+        <li data-in style="--i:1"><a href="#what"><b>Simple.</b>Tweak puts an icon on your Home Screen. Tap it and Instagram or YouTube opens full screen, with the features you chose blocked.</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3a. The first reason: privacy, and how anyone can check it in their own Settings. -->
+  <section class="private" id="private" data-stop="Tweak is private">
+    <div class="wrap">
+      <h2 class="label">1. Tweak is private</h2>
+      <h2 class="promise" data-in>Tweak can't see <span class="bar short" style="--i:0">your login</span>, <span class="bar short" style="--i:1">your messages</span> or <span class="bar" style="--i:2">any content you view</span>.</h2>
+
+      <div class="proof">
+        <div class="proof-text">
+          <h3 data-in>Don't take our word for it. Apple says so in your iPhone's Settings.</h3>
+          <p data-in>On your iPhone, open <b>Settings</b>, then <b>Apps</b>, <b>Safari</b>, <b>Extensions</b> and <b>Tweak</b>. Under Permissions, Apple writes:</p>
+          <blockquote data-in>
+            <p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p>
+            <cite>Apple, in your iPhone's Settings</cite>
+          </blockquote>
+          <p data-in>Apple builds this kind of Safari extension so that it can't see pages at all. Tweak hands Safari a list of what to block, and Safari does the blocking, so Tweak is never told which pages you visit or what's on them. You log in on the site itself, in Safari. There are no accounts, no advertising and no tracking. <a href="privacy.html">Read the privacy policy</a>.</p>
+        </div>
+
+        <!-- Apple's Settings page for Tweak, drawn in the phone's dark look. The words are Apple's own. -->
+        <figure class="settings" data-in style="--i:1">
+          <div class="ios" role="img" aria-label="iPhone Settings, Safari extension Tweak. Allow Extension is on. Under Permissions: “Tweak” does not have permission to read or transmit content from any web pages.">
+            <div class="ios-bar"><span class="ios-back"><svg viewBox="0 0 20 20"><path d="M12.5 4 L6.5 10 L12.5 16"/></svg></span><span class="ios-title">Tweak</span></div>
+            <div class="ios-card">
+              <div class="ios-row"><img class="ios-icon" src="apple-touch-icon.png" alt="" width="32" height="32"><span>Tweak</span></div>
+              <div class="ios-row"><span>App</span><span class="ios-dim">Tweak</span></div>
+            </div>
+            <div class="ios-card">
+              <div class="ios-row"><span>Allow Extension</span><span class="ios-sw"></span></div>
+              <div class="ios-row"><span>Allow in Private Browsing</span><span class="ios-sw"></span></div>
+            </div>
+            <p class="ios-head">Permissions</p>
+            <div class="ios-card ios-perm"><p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p></div>
+          </div>
+          <figcaption>Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Extensions &rsaquo; Tweak</figcaption>
+        </figure>
+      </div>
+
+      <div class="compare" data-in>
+        <h3>You can check any other blocker the same way.</h3>
+        <p>Safari extensions that change pages with their own code have to ask for permission to read and change the pages you visit, and apps that show Instagram inside themselves have you log in through them. Tweak needs neither, and Settings proves it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. The second reason: new web-app icons beside the real apps, which it never touches.
+       The tiles carry a plain drawing of a post, never Instagram's logo or glyph (trademark). -->
+  <section class="what" id="what" data-stop="How Tweak works">
+    <div class="wrap">
+      <h2 class="label">2. Tweak is simple to use</h2>
+      <h2 class="big" data-rise>Looks like an app. Opens in one tap.</h2>
+      <p class="lead" data-in>Tweak doesn't change, replace or sit on top of the Instagram and YouTube apps. They stay on your phone exactly as they are. Instead, Tweak sets up a new icon for each site. It looks and works like the app, but opens the site's own web version, full screen, with the features you chose blocked. After setup, one tap on the icon is all it takes.</p>
+
+      <div class="pair">
+        <figure class="tile-fig" data-in style="--i:0">
+          <span class="tile" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="pip" cx="13" cy="12" r="4"/><rect class="pip" x="20" y="10" width="17" height="4" rx="2"/><rect x="9" y="20" width="30" height="20" rx="4"/></svg></span>
+          <figcaption><b>The Instagram app</b>Left exactly as it is. Keep it, or delete it if you like: Tweak never touches it.</figcaption>
+        </figure>
+        <span class="plus-sign" aria-hidden="true">+</span>
+        <figure class="tile-fig" data-in style="--i:1">
+          <span class="tile new" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="pip" cx="13" cy="12" r="4"/><rect class="pip" x="20" y="10" width="17" height="4" rx="2"/><rect x="9" y="20" width="30" height="20" rx="4"/></svg><i class="star"></i></span>
+          <figcaption><b>Instagram through Tweak</b>A new icon that opens Instagram's own website like an app, with the features you chose blocked.</figcaption>
+        </figure>
+      </div>
+      <p class="also" data-in>YouTube works the same way, with its own new icon.</p>
+
+      <ul class="facts">
+        <li data-in style="--i:0"><h3>You use your own Instagram account</h3><p>It's Instagram's and YouTube's own websites, so you log in as normal and see the same friends, messages and subscriptions.</p></li>
+        <li data-in style="--i:1"><h3>Your Instagram app stays exactly as it is</h3><p>No modified apps, no sideloading and no hacks. The official apps, and the sites themselves, are never altered. If you still want the official Instagram app for posting or notifications, keep it in your App Library and use your Tweak icon for everyday browsing.</p></li>
+        <li data-in style="--i:2"><h3>Setting up takes about a minute</h3><p>Tweak walks you through every tap, from switching it on to adding the new icon.</p></li>
+      </ul>
+
+      <div class="diff">
+        <h3 class="sub" data-in>See the difference Tweak makes to Instagram.</h3>
+        <p class="sub-lead" data-in>The same Instagram, in the app and through Tweak. On the left, a sponsored post slipped in after your friend's, and a Reels tab in the bar. On the right, neither.</p>
         <div class="shots">
           <figure class="shot" data-in style="--i:0">
             <figcaption><b>The Instagram app</b>Sponsored posts and suggestions between your friends, and a Reels tab.</figcaption>
@@ -214,7 +336,7 @@
 <circle class="ring" cx="410" cy="144" r="36"/>
 <circle class="face" cx="410" cy="144" r="30"/>
 <rect class="namebar" x="388" y="194" width="44" height="9" rx="4.5"/>
-<g class="feed">
+<g class="posts">
 <circle class="ring" cx="36" cy="240" r="17"/>
 <circle class="face" cx="36" cy="240" r="13"/>
 <rect class="namebar" x="64" y="235" width="64" height="10" rx="5"/>
@@ -259,7 +381,7 @@
 </svg>
           </figure>
           <figure class="shot" data-in style="--i:1">
-            <figcaption><b>Tweaked Instagram</b>A classic look.</figcaption>
+            <figcaption><b>Instagram through Tweak</b>Your friends' posts, with no sponsored posts and no Reels tab.</figcaption>
             <svg class="phone" viewBox="0 0 390 844" aria-hidden="true">
 <defs><clipPath id="clip-tweak"><rect x="0" y="0" width="390" height="844" rx="44"/></clipPath></defs>
 <g clip-path="url(#clip-tweak)">
@@ -292,7 +414,7 @@
 <circle class="ring" cx="410" cy="144" r="36"/>
 <circle class="face" cx="410" cy="144" r="30"/>
 <rect class="namebar" x="388" y="194" width="44" height="9" rx="4.5"/>
-<g class="feed">
+<g class="posts">
 <circle class="ring" cx="36" cy="240" r="17"/>
 <circle class="face" cx="36" cy="240" r="13"/>
 <rect class="namebar" x="64" y="235" width="64" height="10" rx="5"/>
@@ -328,45 +450,47 @@
 <rect class="ink" x="128.0" y="832" width="134" height="5" rx="2.5"/>
 </g>
 <rect class="frame" x="1.5" y="1.5" width="387" height="841" rx="43"/>
-<g class="callout" style="--k:0"><path class="arrow" d="M120 640 L114.50439613479976 609.7741787413987"/><polygon class="ahead" points="112,596 122.37535541559902,608.3430952357988 106.63343685400051,611.2052622469986"/><rect class="tag-bg" x="20" y="640" width="321.0" height="32" rx="16"/><text class="tag" x="180.5" y="662" text-anchor="middle">No ads, no suggested posts</text></g>
+<g class="callout" style="--k:0"><path class="arrow" d="M120 640 L114.50439613479976 609.7741787413987"/><polygon class="ahead" points="112,596 122.37535541559902,608.3430952357988 106.63343685400051,611.2052622469986"/><rect class="tag-bg" x="20" y="640" width="321.0" height="32" rx="16"/><text class="tag" x="180.5" y="662" text-anchor="middle">No adverts, no suggested posts</text></g>
 <g class="callout" style="--k:1"><path class="arrow" d="M300 732 L251.46924688726656 765.9715271789134"/><polygon class="ahead" points="240,774 246.88154813235994,759.4176718147611 256.0569456421732,772.5253825430658"/><rect class="tag-bg" x="216" y="700" width="160.0" height="32" rx="16"/><text class="tag" x="296.0" y="722" text-anchor="middle">No Reels tab</text></g>
 </svg>
           </figure>
         </div>
-          <p class="fine">Drawn to the real screens' layout rather than photographed, with no real accounts. On your phone it looks like Instagram, only with less in it.</p>
-        </li>
-      </ol>
-      <p class="quick" data-in>Setting up takes about a minute, and Tweak walks you through every tap.</p>
-
-      <div class="best">
-        <h3 data-rise>The world's best social media feed editor.</h3>
-        <ul>
-          <li data-in style="--i:0"><b>Focused.</b> It does one job: your feed, the way you want it.</li>
-          <li data-in style="--i:1"><b>Light.</b> It's Safari's own filter, so nothing extra runs on the page.</li>
-          <li data-in style="--i:2"><b>Up to date.</b> The rules are checked every day, and Instagram fixes reach you without waiting for an app update.</li>
-        </ul>
+        <p class="fine">Drawn to the real screens' layout rather than photographed, with no real accounts. On your phone it looks like Instagram, only with less in it.</p>
       </div>
     </div>
   </section>
 
-  <section class="private" id="private">
+  <section class="where" id="where" data-stop="Where Tweak works">
     <div class="wrap">
-      <h2 class="promise" data-in>Tweak never sees <span class="bar short" style="--i:0">your login</span>, <span class="bar short" style="--i:1">your messages</span> or <span class="bar" style="--i:2">anything you look at</span>.</h2>
-      <p data-in>You log in on the site itself, in Safari. Tweak gives Safari a list of what to leave out, and Apple designs these filters so they are never told which pages you visit or what's on them. There are no accounts, no advertising and no tracking. <a href="privacy.html">Read the privacy policy</a>.</p>
+      <div class="today">
+        <h2 class="label">Tweak works today on</h2>
+        <!-- The names are Tweak's own type, not the sites' logos, which can't be used without their permission. -->
+        <ul class="now" data-in>
+          <li style="--i:0"><span class="tag">Instagram</span></li>
+          <li style="--i:1"><span class="tag">YouTube</span></li>
+        </ul>
+      </div>
+      <div class="later">
+        <h2 class="label">Planned for Tweak next</h2>
+        <ul class="soon">
+          <li data-in style="--i:0">Snapchat</li>
+          <li data-in style="--i:1">TikTok</li>
+          <li data-in style="--i:2">LinkedIn</li>
+          <li data-in style="--i:3">X</li>
+        </ul>
+        <p class="note" data-in style="--i:4">These are next in line. Tweak doesn't work on them yet.</p>
+      </div>
     </div>
   </section>
 
-  <section class="get" id="get">
+  <section class="get" id="get" data-stop="Join the free beta">
     <div class="wrap">
-      <h2 data-rise aria-label="Make social media work for you."><span aria-hidden="true"><span class="w" style="--i:0"><span>Make</span></span> <span class="w" style="--i:1"><span>social</span></span> <span class="w" style="--i:2"><span>media</span></span> <span class="w" style="--i:3"><span>work</span></span> <em><span class="w" style="--i:5"><span>for</span></span> <span class="w" style="--i:6"><span>you.</span></span></em></span></h2>
+      <h2 data-rise aria-label="Let social media work for you."><span aria-hidden="true"><span class="w" style="--i:0"><span>Let</span></span> <span class="w" style="--i:1"><span>social</span></span> <span class="w" style="--i:2"><span>media</span></span> <span class="w" style="--i:3"><span>work</span></span> <em><span class="w" style="--i:5"><span>for</span></span> <span class="w" style="--i:6"><span>you.</span></span></em></span></h2>
       <p class="cta" data-in><a class="button" href="https://testflight.apple.com/join/MtZmARmG"><span>Join the free beta</span></a></p>
       <p class="fine" data-in>Tweak is in beta, so it comes through TestFlight, Apple's free app for testing new apps. Open the link on your iPhone, install TestFlight if it asks, then install Tweak. You'll need iOS 18 or later.</p>
       <div class="scan">
         <img src="img/qr.svg" alt="QR code that opens the Tweak beta on TestFlight" width="132" height="132" loading="lazy">
-        <p>On a computer? Point your iPhone's camera at this square to open the beta on your phone.</p>
-      </div>
-      <div class="notes">
-        <p>Tweak used to be called Bee Social. If you have it already, update it in TestFlight. Your choices and your Home Screen icon stay as they are.</p>
+        <p>Reading on a computer? Scan with your iPhone camera to open the beta.</p>
       </div>
     </div>
   </section>
@@ -376,6 +500,7 @@
   <div class="wrap">
     <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
     <p>Tweak is not affiliated with Instagram, Meta, YouTube, Google, Snapchat, TikTok, LinkedIn or X. Instagram is a trademark of Meta Platforms, Inc. YouTube is a trademark of Google LLC. The other names are trademarks of their owners.</p>
+    <p class="was">Tweak used to be called Bee Social. If you have it already, update it in TestFlight. Your choices and your Home Screen icon stay as they are.</p>
   </div>
 </footer>
 

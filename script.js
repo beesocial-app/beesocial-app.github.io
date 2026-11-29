@@ -21,6 +21,70 @@
     }
   }
 
+  // The bar that follows you down the page: a mark for each section, the name of
+  // the one you are in, and a link to the next. The sections name themselves in
+  // the page (data-stop). This works with or without movement.
+  var stops = document.querySelectorAll("main section[data-stop]");
+  if (stops.length > 1) {
+    var make = function (tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    };
+    var bar = make("nav", "place");
+    bar.setAttribute("aria-label", "Sections of this page");
+    var barWrap = bar.appendChild(make("div", "wrap"));
+    var steps = barWrap.appendChild(make("ol", "steps"));
+    var marks = [];
+    for (var s = 0; s < stops.length; s++) {
+      var mark = make("a");
+      mark.href = "#" + stops[s].id;
+      mark.title = stops[s].getAttribute("data-stop");
+      mark.setAttribute("aria-label", mark.title);
+      mark.appendChild(make("i"));
+      steps.appendChild(make("li")).appendChild(mark);
+      marks.push(mark);
+    }
+    var row = barWrap.appendChild(make("div", "row"));
+    var here = row.appendChild(make("p", "here"));
+    var next = row.appendChild(make("a", "next"));
+    var nextLead = next.appendChild(make("span"));
+    next.appendChild(document.createTextNode(" "));
+    var nextName = next.appendChild(make("b"));
+    document.body.insertBefore(bar, document.querySelector("main"));
+
+    var at = -1, shown = false;
+    var place = function () {
+      var line = Math.max(bar.offsetHeight + 12, window.innerHeight * 0.3), now = 0;
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i].getBoundingClientRect().top <= line) now = i;
+      }
+      // The bar waits until the first section has reached the top of the screen.
+      var on = stops[0].getBoundingClientRect().top <= bar.offsetHeight;
+      if (on !== shown) { shown = on; bar.classList.toggle("on", on); }
+      if (now === at) return;
+      at = now;
+      here.textContent = stops[now].getAttribute("data-stop");
+      for (var m = 0; m < marks.length; m++) {
+        marks[m].className = m < now ? "done" : m === now ? "now" : "";
+        if (m === now) marks[m].setAttribute("aria-current", "true");
+        else marks[m].removeAttribute("aria-current");
+      }
+      var last = now === stops.length - 1;
+      next.classList.toggle("up", last);
+      next.href = last ? "#" : "#" + stops[now + 1].id;
+      nextLead.textContent = last ? "" : "Next:";
+      nextName.textContent = last ? "Back to the top" : stops[now + 1].getAttribute("data-stop");
+    };
+    // Run straight from the scroll, not on the next frame: a browser that is saving
+    // power holds frames back, and the bar would then name the wrong section.
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    place();
+  }
+
   if (still || !("IntersectionObserver" in window)) return;
 
   // Splits a headline into words, each in its own little window (see style.css).
