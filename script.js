@@ -21,64 +21,146 @@
     }
   }
 
-  // The bar that follows you down the page: a mark for each section, the name of
-  // the one you are in, and a link to the next. The sections name themselves in
-  // the page (data-stop). This works with or without movement.
+  // The list of sections down the left side: a mark and a name for each, pink for
+  // the one you are in, with the logo above and the beta button below. Every section
+  // but the last gets its own copy, pinned to the screen and cut off at the section's
+  // edges (see style.css), so the column changes colour exactly where the page does.
+  // On a phone the column is a narrow strip, and tapping it opens the names in a panel.
+  // The sections name themselves in the page (data-stop). This works with or without
+  // movement.
+  var main = document.querySelector("main");
   var stops = document.querySelectorAll("main section[data-stop]");
-  if (stops.length > 1) {
+  if (main && stops.length > 1) {
     var make = function (tag, className, text) {
       var node = document.createElement(tag);
       if (className) node.className = className;
       if (text) node.textContent = text;
       return node;
     };
-    var bar = make("nav", "place");
-    bar.setAttribute("aria-label", "Sections of this page");
-    var barWrap = bar.appendChild(make("div", "wrap"));
-    var steps = barWrap.appendChild(make("ol", "steps"));
-    var marks = [];
-    for (var s = 0; s < stops.length; s++) {
-      var mark = make("a");
-      mark.href = "#" + stops[s].id;
-      mark.title = stops[s].getAttribute("data-stop");
-      mark.setAttribute("aria-label", mark.title);
-      mark.appendChild(make("i"));
-      steps.appendChild(make("li")).appendChild(mark);
-      marks.push(mark);
-    }
-    var row = barWrap.appendChild(make("div", "row"));
-    var here = row.appendChild(make("p", "here"));
-    var next = row.appendChild(make("a", "next"));
-    var nextLead = next.appendChild(make("span"));
-    next.appendChild(document.createTextNode(" "));
-    var nextName = next.appendChild(make("b"));
-    document.body.insertBefore(bar, document.querySelector("main"));
+    var topButton = document.querySelector(".hero .button");
+    var linkSets = [], pipSets = [], heres = [];
 
-    var at = -1, shown = false;
+    // The logo, the list and the button, for a column or for the phone's panel.
+    var fill = function (parent) {
+      var logo = parent.appendChild(make("a", "rail-logo"));
+      logo.href = "#";
+      var img = logo.appendChild(make("img"));
+      img.src = "img/logo.png";
+      img.alt = "tweak: back to the top";
+      img.width = 480;
+      img.height = 120;
+      var mid = parent.appendChild(make("div", "rail-mid"));
+      var list = mid.appendChild(make("ol", "stops")), links = [];
+      for (var s = 0; s < stops.length; s++) {
+        var link = make("a");
+        link.href = "#" + stops[s].id;
+        link.appendChild(make("i"));
+        link.appendChild(make("span", "", stops[s].getAttribute("data-stop")));
+        list.appendChild(make("li")).appendChild(link);
+        links.push(link);
+      }
+      linkSets.push(links);
+      if (topButton) {
+        var join = parent.appendChild(make("a", "button rail-join"));
+        join.href = topButton.href;
+        join.appendChild(make("span", "", topButton.textContent));
+        parent.appendChild(make("p", "rail-note", "Free in beta. For iPhone with iOS 18 or later."));
+      }
+    };
+
+    // What a section looks like: its background, its text colour, and whether that
+    // makes it dark, pink or light.
+    var lookOf = function (section) {
+      var look = window.getComputedStyle(section);
+      var bg = look.backgroundColor, rgb = bg.match(/[\d.]+/g);
+      if (!rgb || (rgb.length > 3 && +rgb[3] === 0)) { bg = "#fff"; rgb = [255, 255, 255]; }
+      var light = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+      var pinkish = +rgb[0] > 200 && +rgb[1] < 120 && +rgb[2] > 200;
+      return { bg: bg, ink: look.color, tone: pinkish ? "pink" : light < 0.4 ? "dark" : "light" };
+    };
+
+    var panel = make("div", "rail-panel toned");
+    panel.id = "rail-panel";
+    fill(panel);
+    var open = function (yes) {
+      panel.classList.toggle("open", yes);
+      for (var i = 0; i < rails.length; i++) rails[i].opener.setAttribute("aria-expanded", yes ? "true" : "false");
+    };
+
+    var parts = main.querySelectorAll("main > section:not(.get)");
+    var rails = [];
+    for (var p = 0; p < parts.length; p++) {
+      var look = lookOf(parts[p]);
+      var clip = make("div", "rail-clip toned");
+      clip.setAttribute("data-tone", look.tone);
+      clip.style.setProperty("--rail-ink", look.ink);
+      clip.style.setProperty("--rail-bg", look.bg);
+      var rail = clip.appendChild(make("nav", "rail"));
+      rail.setAttribute("aria-label", "Sections of this page");
+      var opener = rail.appendChild(make("button", "rail-open"));
+      opener.type = "button";
+      opener.setAttribute("aria-expanded", "false");
+      opener.setAttribute("aria-controls", "rail-panel");
+      opener.setAttribute("aria-label", "Show the sections of this page");
+      var pipRow = opener.appendChild(make("span", "pips")), pips = [];
+      for (var q = 0; q < stops.length; q++) pips.push(pipRow.appendChild(make("i")));
+      pipSets.push(pips);
+      heres.push(opener.appendChild(make("span", "here")));
+      opener.addEventListener("click", function (e) {
+        e.stopPropagation();
+        open(!panel.classList.contains("open"));
+      });
+      fill(rail.appendChild(make("div", "rail-box")));
+      parts[p].insertBefore(clip, parts[p].firstChild);
+      rails.push({ section: parts[p], rail: rail, opener: opener, look: look });
+    }
+    document.body.appendChild(panel);
+    main.classList.add("railed");
+
+    panel.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
+    document.addEventListener("click", function (e) { if (!panel.contains(e.target)) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+
+    var at = -1, live = -2;
     var place = function () {
-      var line = Math.max(bar.offsetHeight + 12, window.innerHeight * 0.3), now = 0;
+      // Which section of the list you are in.
+      var line = window.innerHeight * 0.3, now = 0;
       for (var i = 0; i < stops.length; i++) {
         if (stops[i].getBoundingClientRect().top <= line) now = i;
       }
-      // The bar waits until the first section has reached the top of the screen.
-      var on = stops[0].getBoundingClientRect().top <= bar.offsetHeight;
-      if (on !== shown) { shown = on; bar.classList.toggle("on", on); }
-      if (now === at) return;
-      at = now;
-      here.textContent = stops[now].getAttribute("data-stop");
-      for (var m = 0; m < marks.length; m++) {
-        marks[m].className = m < now ? "done" : m === now ? "now" : "";
-        if (m === now) marks[m].setAttribute("aria-current", "true");
-        else marks[m].removeAttribute("aria-current");
+      if (now !== at) {
+        at = now;
+        var name = stops[now].getAttribute("data-stop");
+        for (var h = 0; h < heres.length; h++) heres[h].textContent = name;
+        for (var m = 0; m < stops.length; m++) {
+          var state = m < now ? "past" : m === now ? "cur" : "";
+          for (var a = 0; a < linkSets.length; a++) {
+            linkSets[a][m].className = state;
+            if (m === now) linkSets[a][m].setAttribute("aria-current", "true");
+            else linkSets[a][m].removeAttribute("aria-current");
+          }
+          for (var b = 0; b < pipSets.length; b++) pipSets[b][m].className = state;
+        }
       }
-      var last = now === stops.length - 1;
-      next.classList.toggle("up", last);
-      next.href = last ? "#" : "#" + stops[now + 1].id;
-      nextLead.textContent = last ? "" : "Next:";
-      nextName.textContent = last ? "Back to the top" : stops[now + 1].getAttribute("data-stop");
+      // Only the copy beside the middle of the screen can be reached by keyboard or
+      // read out, so the list is met once, not once for every section. The phone's
+      // panel wears that section's colours.
+      var mid = window.innerHeight / 2, beside = -1;
+      for (var r = 0; r < rails.length; r++) {
+        var edge = rails[r].section.getBoundingClientRect();
+        if (edge.top <= mid && edge.bottom > mid) beside = r;
+      }
+      if (beside !== live) {
+        live = beside;
+        for (var k = 0; k < rails.length; k++) rails[k].rail.inert = k !== beside;
+        if (beside < 0) open(false);
+        else {
+          panel.style.setProperty("--rail-bg", rails[beside].look.bg);
+          panel.style.setProperty("--rail-ink", rails[beside].look.ink);
+          panel.setAttribute("data-tone", rails[beside].look.tone);
+        }
+      }
     };
-    // Run straight from the scroll, not on the next frame: a browser that is saving
-    // power holds frames back, and the bar would then name the wrong section.
     window.addEventListener("scroll", place, { passive: true });
     window.addEventListener("resize", place);
     window.addEventListener("load", place);

@@ -198,65 +198,88 @@ button.button { width: 100%; cursor: pointer; }
 .phone .zap { stroke: var(--pink); stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: left center; }
 .phone .posts { transform-box: fill-box; }
 
-/* Four shortcuts under the button, one for each thing people ask about. They are set
-   like the lists further down the page: the headline's typeface under a thick ink rule,
-   each with a small round pink button that points down the page. */
-.points { list-style: none; margin: clamp(30px, 6vw, 44px) 0 0; padding: 0; display: grid; max-width: 31em;
-  border-bottom: 3px solid var(--ink); }
-.points li { border-top: 3px solid var(--ink); }
-.points a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 0 12px;
-  font: 400 clamp(22px, 5.9vw, 27px)/1.06 var(--serif); letter-spacing: -0.012em; text-decoration: none;
-  text-wrap: balance; -webkit-tap-highlight-color: transparent; }
-.points a::after, .place .next::after { content: "\2193"; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--pink);
-  border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); font: 700 16px/26px var(--sans); text-align: center;
-  transition: transform 0.12s ease, box-shadow 0.12s ease; }
-.points a:active::after, .place .next:active::after { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
-.points a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
-@media (hover: hover) {
-  .points a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 0.09em; text-underline-offset: 0.14em; }
-  .points a:hover::after, .place .next:hover::after { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
-}
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 section[id] { scroll-margin-top: 0; }
-/* On a phone a jump stops a little short, so the section's first words clear the bar. */
-@media (max-width: 699px) { main section[id] { scroll-margin-top: 34px; } }
 
 /* Every section starts under a thick ink rule, the same one that edges the ticker. */
 main > section + section { border-top: 3px solid var(--ink); }
 
-/* The bar that follows you down the page (built by script.js). Its row of marks has one
-   for each section: ink for those you have passed, pink for the one you are in. Under
-   them, the section's name in the headline's typeface, and a link to the next one. */
-.place { position: fixed; inset: 0 0 auto 0; z-index: 5; background: #fff; border-bottom: 3px solid var(--ink);
-  transform: translateY(-110%); visibility: hidden; }
-.place.on { transform: none; visibility: visible; }
-.place .wrap { padding-block: 5px 9px; }
-.steps { list-style: none; margin: 0 0 1px; padding: 0; display: flex; gap: 6px; }
-.steps li { flex: 1; }
-.steps a { display: block; padding: 5px 0; -webkit-tap-highlight-color: transparent; }
-.steps i { display: block; height: 8px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
-.steps .done i { background: var(--ink); }
-.steps .now i { background: var(--pink); }
-.steps a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 6px; }
-.place .row { position: relative; padding-right: 44px; }
-.place .here { font: 400 19px/1.08 var(--serif); letter-spacing: -0.012em; }
-.place .next { display: block; margin-top: 3px; font: 600 13px/1.25 var(--sans); color: var(--soft); text-decoration: none;
+/* The list of sections down the left side (built by script.js). It stays put while the page
+   scrolls behind it, from the first section to the one before the last. Every section has
+   its own copy of the column, pinned to the screen and shown only beside that section, so
+   the column's colours change exactly where the page's do: the section's own background
+   shows through, and the words take the section's text colour. Each section in the list has
+   a mark: filled for those you have passed, pink for the one you are in. On a computer the
+   names are always showing. On a phone the column is a narrow strip with the marks and the
+   current name up its spine; tapping it opens the names in a panel. */
+:root { --rail: 40px; }
+main.railed > section:not(.get) { position: relative; padding-left: var(--rail); }
+/* The thick rule over each section runs sharp across the whole width, column included, and
+   the column changes colour exactly on it. */
+main.railed > section + section:not(.get) { border-top: 0; }
+main.railed > section + section:not(.get)::before { content: ""; position: absolute; z-index: 4; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--ink); pointer-events: none; }
+.rail-clip { position: absolute; top: 0; bottom: 0; left: 0; z-index: 3; width: var(--rail); clip-path: inset(0);
+  color: var(--rail-ink, var(--ink)); }
+.rail { position: fixed; top: 0; left: 0; width: var(--rail); height: 100vh; height: 100dvh; }
+.rail-open { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; height: 100%;
+  margin: 0; padding: 18px 0; border: 0; background: none; color: inherit; cursor: pointer; overflow: hidden;
   -webkit-tap-highlight-color: transparent; }
-.place .next b { font-weight: 600; color: var(--ink); }
-.place .next::after { position: absolute; right: 0; top: 50%; margin-top: -17px; }
-.place .next.up::after { content: "\2191"; }
-.place .next:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.rail-open:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; border-radius: 8px; }
+.pips { display: grid; gap: 5px; flex: none; }
+.pips i, .stops i { display: block; flex: none; width: 10px; height: 22px; border: 2px solid currentColor;
+  border-radius: 999px; background: transparent; }
+.pips .past, .stops .past i { background: currentColor; }
+.pips .cur, .stops .cur i { background: var(--rail-mark, var(--pink)); }
+.rail-open .here { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  font: 400 20px/1 var(--serif); letter-spacing: -0.012em; }
+.rail-box { display: none; flex-direction: column; height: 100%; padding: 26px 24px 28px; }
+.rail-panel { position: fixed; top: 0; left: var(--rail); z-index: 6; width: min(76vw, 300px); height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; overflow-y: auto; padding: 22px 22px 26px;
+  background: var(--rail-bg, #fff); color: var(--rail-ink, var(--ink));
+  border-right: 3px solid var(--rail-line, var(--ink)); box-shadow: 8px 0 0 rgba(17, 17, 17, 0.14);
+  visibility: hidden; opacity: 0; transform: translateX(-10px); }
+.rail-panel.open { visibility: visible; opacity: 1; transform: none; }
+.rail-logo { flex: none; align-self: flex-start; display: block; }
+.rail-logo img { width: 150px; }
+.rail-logo:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 4px; }
+/* The names fill the column from under the logo to above the button, evenly spaced. */
+.rail-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-block: clamp(22px, 5vh, 48px) clamp(20px, 4.4vh, 40px); }
+.stops { flex: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.stops li { flex: 1; display: flex; align-items: center; }
+.stops a { display: flex; align-items: center; gap: 14px; width: 100%; padding: 6px 0; color: inherit; opacity: 0.62;
+  font: 400 clamp(22px, 3.5vh, 29px)/1 var(--serif); letter-spacing: -0.014em; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; }
+.stops a span { display: block; text-wrap: balance; }
+.stops .cur { opacity: 1; }
+.stops a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 @media (hover: hover) {
-  .steps a:hover i { background: var(--pink); }
-  .place .next:hover b { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+  .stops a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--rail-mark, var(--pink));
+    text-decoration-thickness: 0.09em; text-underline-offset: 0.14em; }
 }
-@media (min-width: 700px) {
-  .place .wrap { padding-block: 7px 11px; }
-  .place .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-right: 0; }
-  .place .here { font-size: 26px; }
-  .place .next { display: flex; align-items: center; gap: 12px; margin-top: 0; font-size: 15px; white-space: nowrap; }
-  .place .next::after { position: static; margin-top: 0; }
+.toned .rail-join { flex: none; display: block; min-width: 0; }
+.toned .rail-join > span { font-size: 17px; padding: 16px 10px; border-radius: 16px; }
+.rail-join, .rail-join::before { border-radius: 16px; }
+/* A quiet line under the button saying who the beta is for. */
+.toned p.rail-note { flex: none; margin: 10px 0 0; max-width: none; color: inherit; font: 400 13px/1.35 var(--sans); letter-spacing: 0; text-align: center; text-wrap: balance; opacity: 0.62; }
+/* On the dark section the phone panel's edge is a faint white line. On the pink section,
+   what is normally pink turns white or ink so it still shows. */
+.toned[data-tone="dark"] { --rail-line: rgba(255, 255, 255, 0.3); }
+.toned[data-tone="pink"] { --rail-mark: #fff; }
+/* The logo's pink letters turn white and keep their ink edge. */
+.toned[data-tone="pink"] .rail-logo img { filter: grayscale(1) brightness(2.6) contrast(1.4); }
+.toned[data-tone="pink"] .rail-join > span { background: #fff; }
+/* The strip takes a little of a phone's width, so the page's side margins give some back. */
+@media (max-width: 699px) { main.railed { --pad: clamp(16px, 4.4vw, 30px); } }
+@media (min-width: 1200px) {
+  :root { --rail: 260px; }
+  .rail-open, .rail-panel { display: none; }
+  .rail-box { display: flex; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail-panel { transition: opacity 0.2s ease, transform 0.3s var(--out), visibility 0s 0.3s; }
+  .rail-panel.open { transition: opacity 0.2s ease, transform 0.3s var(--out); }
 }
 
 /* The big headline that opens each of the three main sections. */
@@ -454,17 +477,8 @@ footer nav a { margin-right: 20px; color: var(--ink); }
   .proof { grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); align-items: start; }
   .settings { justify-self: end; }
 }
-/* On a tablet the four shortcuts make two columns. */
-@media (min-width: 700px) and (max-width: 999px) {
-  .points { grid-template-columns: 1fr 1fr; column-gap: 28px; max-width: none; }
-}
-/* On a wide screen the four shortcuts sit side by side, the longest given the most room. */
 @media (min-width: 1000px) {
-  .points { grid-template-columns: 1.3fr 1fr 1fr 0.8fr; column-gap: clamp(22px, 2.6vw, 36px); max-width: none; border-bottom: 0; }
-  .points a { height: 100%; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px;
-    padding: 14px 0 4px; font-size: 25px; }
   .hero .cta { margin-top: 30px; }
-  .hero .points { margin-top: 34px; }
 }
 @media (min-width: 860px) and (hover: hover) and (pointer: fine) {
   .scan { display: flex; align-items: center; gap: 22px; margin-top: 40px; font-size: 17px; line-height: 1.45; color: var(--soft); }
@@ -492,9 +506,7 @@ footer nav a { margin-right: 20px; color: var(--ink); }
   .js.go .hero .button > span { animation: dip 0.6s ease 2.9s 1 both; }
 
   /* The bar slides down from the top edge once you are past the top of the page. */
-  .place { transition: transform 0.45s var(--out), visibility 0s 0.45s; }
-  .place.on { transition: transform 0.45s var(--out); }
-  .steps i { transition: background-color 0.3s ease; }
+  .pips i, .stops i { transition: background-color 0.3s ease; }
 
   /* The top of the page stays where it is, sinking back a little, while the rest
      slides up over it. script.js only pins it when the whole of it fits on screen. */
@@ -584,5 +596,6 @@ footer nav a { margin-right: 20px; color: var(--ink); }
   .button > span, .cut, .cut .t::after, .sw, .sw::after { transition: none; }
 }
 @media print {
-  .ticker, .hint, .place { display: none !important; }
+  .ticker, .hint, .rail-clip, .rail-panel { display: none !important; }
+  main.railed > section { padding-left: 0 !important; }
 }
