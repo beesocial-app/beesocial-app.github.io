@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="icon.png?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=54">
   <!-- Tells search engines the site is called Tweak. It is data, not a script that runs. -->
   <script type="application/ld+json">
   {
@@ -40,17 +40,29 @@
       setTimeout(go, 1200);
     })(document.documentElement);
   </script>
-  <script defer src="script.js?v=33"></script>
+  <script defer src="script.js?v=36"></script>
 </head>
 <body>
 
+<!-- The menu across the top: the logo, two links, and the beta button. It stays at the top of
+     the screen as the page scrolls. script.js gives every section its own copy, so the menu
+     takes each section's colours. -->
+<nav class="top" aria-label="Sections of this page">
+  <div class="top-in">
+    <a class="top-logo" href="./"><img src="img/logo.png" alt="tweak" width="480" height="120"></a>
+    <ul class="top-links">
+      <li><a href="#why">Why a content blocker</a></li>
+      <li><a href="#best">Why Tweak</a></li>
+    </ul>
+    <a class="top-join" href="https://testflight.apple.com/join/MtZmARmG">Join the free beta</a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <a class="logo" href="./"><img src="img/logo.png" alt="tweak" width="480" height="120"></a>
     <div class="hero-body">
-      <h1 aria-label="The world's best social media content blocker."><span aria-hidden="true"><span class="line"><span class="w" style="--i:0"><span>The</span></span> <span class="w" style="--i:1"><span>world's</span></span> <span class="w" style="--i:2"><span>best</span></span> <span class="w" style="--i:3"><span>social</span></span> <span class="w" style="--i:4"><span>media</span></span></span> <em class="line"><span class="w" style="--i:6"><span>content</span></span> <span class="w" style="--i:7"><span>blocker.</span></span></em></span></h1>
+      <h1 aria-label="The world's best social media content blocker."><span aria-hidden="true"><span class="line"><span class="w" style="--i:0"><span>The</span></span> <span class="w" style="--i:1"><span>world's</span></span> <span class="w" style="--i:2"><span>best</span></span></span> <span class="line"><span class="w" style="--i:4"><span>social</span></span> <span class="w" style="--i:5"><span>media</span></span> <em><span class="w" style="--i:6"><span>content</span></span> <span class="w" style="--i:7"><span>blocker.</span></span></em></span></span></h1>
       <p class="lead late" style="--d:0.85s">Tweak removes the Explore page, suggested Reels, Shorts and suggested videos from Instagram and YouTube on iPhone, without seeing your login or anything you look at. Friends' posts, stories, messages and subscriptions stay. Free in beta for iOS 18 or later.</p>
-      <p class="cta late" style="--d:0.95s"><a class="button" href="https://testflight.apple.com/join/MtZmARmG"><span>Join the free beta</span></a></p>
     </div>
   </div>
 </header>
@@ -187,31 +199,6 @@
         </article>
       </div>
 
-      <div class="all">
-        <h3 class="sub" data-in>Every blocked feature has its own switch.</h3>
-        <p class="sub-lead" data-in>Switch on only the ones you want blocked. You can change them at any time in Tweak.</p>
-        <div class="sites">
-          <div class="site-list" data-in style="--i:0">
-            <h4>Instagram</h4>
-            <ul>
-              <li><b>Explore grid.</b> The recommended posts under Search. Search itself stays.</li>
-              <li><b>Suggested Reels.</b> The Reels tab, and Reels from accounts you don't follow, including the ones Instagram lines up after a Reel a friend sends you. Reels from people you follow still play.</li>
-              <li><b>Suggested posts.</b> Posts from accounts you don't follow, placed between your friends' posts.</li>
-              <li><b>Adverts.</b> Sponsored posts among your friends' posts, and adverts in stories.</li>
-            </ul>
-          </div>
-          <div class="site-list" data-in style="--i:1">
-            <h4>YouTube</h4>
-            <ul>
-              <li><b>Suggested videos.</b> The videos YouTube picks for its Home tab, the videos listed under the one you're watching, and the suggestions when it ends. Subscriptions, search and channels stay.</li>
-              <li><b>Shorts.</b> The Shorts tab, and every Short in lists, search and channels.</li>
-              <li><b>Adverts on the page.</b> Sponsored videos in lists and search, the advert under the player and banners over the video.</li>
-              <li><b>Adverts in the video.</b> The adverts that play before a video starts and part-way through it.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <div class="fresh" data-in>
         <h3>Tweak is kept up to date as Instagram and YouTube change.</h3>
         <p>Tweak works from a list of rules, one for each thing it blocks. Instagram and YouTube change their websites all the time, so a rule that worked last week can stop working overnight. We check every rule against the real websites every day and test each change before it goes out. Fixes for Instagram reach your phone without waiting for an app update.</p>
@@ -227,52 +214,9 @@
       <h2 class="big" data-rise>Private by design. One tap to use.</h2>
       <p class="lead" data-in>Plenty of apps block Reels. Most show Instagram inside themselves, so you log in through them, and others run their own code on the pages you open. Tweak does neither.</p>
       <ol class="reasons">
-        <li data-in style="--i:0"><a href="#private"><b>Private.</b>Tweak can't see anything you do on Instagram or YouTube, and your iPhone's Settings says so in Apple's own words.</a></li>
-        <li data-in style="--i:1"><a href="#what"><b>Simple.</b>Tweak puts an icon on your Home Screen. Tap it and Instagram or YouTube opens full screen, with the features you chose blocked.</a></li>
+        <li data-in style="--i:0"><a href="#what"><b>Simple.</b>Tweak puts an icon on your Home Screen. Tap it and Instagram or YouTube opens full screen, with the features you chose blocked.</a></li>
+        <li data-in style="--i:1"><a href="#private"><b>Private.</b>Tweak can't see anything you do on Instagram or YouTube, and your iPhone's Settings says so in Apple's own words.</a></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- 3a. The first reason: privacy, and how anyone can check it in their own Settings. -->
-  <section class="private" id="private" data-stop="Tweak is private">
-    <div class="wrap">
-      <h2 class="label">1. Tweak is private</h2>
-      <h2 class="promise" data-in>Tweak can't see <span class="bar short" style="--i:0">your login</span>, <span class="bar short" style="--i:1">your messages</span> or <span class="bar" style="--i:2">any content you view</span>.</h2>
-
-      <div class="proof">
-        <div class="proof-text">
-          <h3 data-in>Don't take our word for it. Apple says so in your iPhone's Settings.</h3>
-          <p data-in>On your iPhone, open <b>Settings</b>, then <b>Apps</b>, <b>Safari</b>, <b>Extensions</b> and <b>Tweak</b>. Under Permissions, Apple writes:</p>
-          <blockquote data-in>
-            <p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p>
-            <cite>Apple, in your iPhone's Settings</cite>
-          </blockquote>
-          <p data-in>Apple builds this kind of Safari extension so that it can't see pages at all. Tweak hands Safari a list of what to block, and Safari does the blocking, so Tweak is never told which pages you visit or what's on them. You log in on the site itself, in Safari. There are no accounts, no advertising and no tracking. <a href="privacy.html">Read the privacy policy</a>.</p>
-        </div>
-
-        <!-- Apple's Settings page for Tweak, drawn in the phone's dark look. The words are Apple's own. -->
-        <figure class="settings" data-in style="--i:1">
-          <div class="ios" role="img" aria-label="iPhone Settings, Safari extension Tweak. Allow Extension is on. Under Permissions: “Tweak” does not have permission to read or transmit content from any web pages.">
-            <div class="ios-bar"><span class="ios-back"><svg viewBox="0 0 20 20"><path d="M12.5 4 L6.5 10 L12.5 16"/></svg></span><span class="ios-title">Tweak</span></div>
-            <div class="ios-card">
-              <div class="ios-row"><img class="ios-icon" src="apple-touch-icon.png" alt="" width="32" height="32"><span>Tweak</span></div>
-              <div class="ios-row"><span>App</span><span class="ios-dim">Tweak</span></div>
-            </div>
-            <div class="ios-card">
-              <div class="ios-row"><span>Allow Extension</span><span class="ios-sw"></span></div>
-              <div class="ios-row"><span>Allow in Private Browsing</span><span class="ios-sw"></span></div>
-            </div>
-            <p class="ios-head">Permissions</p>
-            <div class="ios-card ios-perm"><p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p></div>
-          </div>
-          <figcaption>Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Extensions &rsaquo; Tweak</figcaption>
-        </figure>
-      </div>
-
-      <div class="compare" data-in>
-        <h3>You can check any other blocker the same way.</h3>
-        <p>Safari extensions that change pages with their own code have to ask for permission to read and change the pages you visit, and apps that show Instagram inside themselves have you log in through them. Tweak needs neither, and Settings proves it.</p>
-      </div>
     </div>
   </section>
 
@@ -280,8 +224,14 @@
        The tiles carry a plain drawing of a post, never Instagram's logo or glyph (trademark). -->
   <section class="what" id="what" data-stop="How Tweak works">
     <div class="wrap">
-      <h2 class="label">2. Tweak is simple to use</h2>
+      <h2 class="label">1. How Tweak works</h2>
       <h2 class="big" data-rise>Looks like an app. Opens in one tap.</h2>
+      <p class="lead" data-in>Tweak is a content blocker for Safari, the iPhone's web browser. A content blocker gives Safari a list of things to leave out of a website, and Safari leaves them out before the page appears. Tweak's list covers Instagram's and YouTube's websites.</p>
+      <ol class="howto">
+        <li data-in style="--i:0"><h3>Switch Tweak on</h3><p>In your iPhone's Settings, you allow Tweak as a Safari extension. Tweak shows you each tap.</p></li>
+        <li data-in style="--i:1"><h3>Choose what to block</h3><p>In Tweak, every feature it can block has its own switch, such as the Explore page, suggested Reels, Shorts and adverts.</p></li>
+        <li data-in style="--i:2"><h3>Add the new icon</h3><p>Tweak helps you add an Instagram icon and a YouTube icon to your Home Screen. Each one opens the website full screen, like an app, with those features gone.</p></li>
+      </ol>
       <p class="lead" data-in>Tweak doesn't change, replace or sit on top of the Instagram and YouTube apps. They stay on your phone exactly as they are. Instead, Tweak sets up a new icon for each site. It looks and works like the app, but opens the site's own web version, full screen, with the features you chose blocked. After setup, one tap on the icon is all it takes.</p>
 
       <div class="pair">
@@ -462,6 +412,49 @@
           </figure>
         </div>
         <p class="fine">Drawn to the real screens' layout rather than photographed, with no real accounts. On your phone it looks like Instagram, only with less in it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3a. The first reason: privacy, and how anyone can check it in their own Settings. -->
+  <section class="private" id="private" data-stop="Tweak is private">
+    <div class="wrap">
+      <h2 class="label">2. Tweak is private</h2>
+      <h2 class="promise" data-in>Tweak can't see <span class="bar short" style="--i:0">your login</span>, <span class="bar short" style="--i:1">your messages</span> or <span class="bar" style="--i:2">any content you view</span>.</h2>
+
+      <div class="proof">
+        <div class="proof-text">
+          <h3 data-in>Don't take our word for it. Apple says so in your iPhone's Settings.</h3>
+          <p data-in>On your iPhone, open <b>Settings</b>, then <b>Apps</b>, <b>Safari</b>, <b>Extensions</b> and <b>Tweak</b>. Under Permissions, Apple writes:</p>
+          <blockquote data-in>
+            <p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p>
+            <cite>Apple, in your iPhone's Settings</cite>
+          </blockquote>
+          <p data-in>Apple builds this kind of Safari extension so that it can't see pages at all. Tweak hands Safari a list of what to block, and Safari does the blocking, so Tweak is never told which pages you visit or what's on them. You log in on the site itself, in Safari. There are no accounts, no advertising and no tracking. <a href="privacy.html">Read the privacy policy</a>.</p>
+        </div>
+
+        <!-- Apple's Settings page for Tweak, drawn in the phone's dark look. The words are Apple's own. -->
+        <figure class="settings" data-in style="--i:1">
+          <div class="ios" role="img" aria-label="iPhone Settings, Safari extension Tweak. Allow Extension is on. Under Permissions: “Tweak” does not have permission to read or transmit content from any web pages.">
+            <div class="ios-bar"><span class="ios-back"><svg viewBox="0 0 20 20"><path d="M12.5 4 L6.5 10 L12.5 16"/></svg></span><span class="ios-title">Tweak</span></div>
+            <div class="ios-card">
+              <div class="ios-row"><img class="ios-icon" src="apple-touch-icon.png" alt="" width="32" height="32"><span>Tweak</span></div>
+              <div class="ios-row"><span>App</span><span class="ios-dim">Tweak</span></div>
+            </div>
+            <div class="ios-card">
+              <div class="ios-row"><span>Allow Extension</span><span class="ios-sw"></span></div>
+              <div class="ios-row"><span>Allow in Private Browsing</span><span class="ios-sw"></span></div>
+            </div>
+            <p class="ios-head">Permissions</p>
+            <div class="ios-card ios-perm"><p>&ldquo;Tweak&rdquo; does not have permission to read or transmit content from any web pages.</p></div>
+          </div>
+          <figcaption>Settings &rsaquo; Apps &rsaquo; Safari &rsaquo; Extensions &rsaquo; Tweak</figcaption>
+        </figure>
+      </div>
+
+      <div class="compare" data-in>
+        <h3>You can check any other blocker the same way.</h3>
+        <p>Safari extensions that change pages with their own code have to ask for permission to read and change the pages you visit, and apps that show Instagram inside themselves have you log in through them. Tweak needs neither, and Settings proves it.</p>
       </div>
     </div>
   </section>

@@ -21,145 +21,96 @@
     }
   }
 
-  // The list of sections down the left side: a mark and a name for each, pink for
-  // the one you are in, with the logo above and the beta button below. Every section
-  // but the last gets its own copy, pinned to the screen and cut off at the section's
-  // edges (see style.css), so the column changes colour exactly where the page does.
-  // On a phone the column is a narrow strip, and tapping it opens the names in a panel.
-  // The sections name themselves in the page (data-stop). This works with or without
-  // movement.
-  var main = document.querySelector("main");
-  var stops = document.querySelectorAll("main section[data-stop]");
-  if (main && stops.length > 1) {
-    var make = function (tag, className, text) {
-      var node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text) node.textContent = text;
-      return node;
-    };
-    var topButton = document.querySelector(".hero .button");
-    var linkSets = [], pipSets = [], heres = [];
-
-    // The logo, the list and the button, for a column or for the phone's panel.
-    var fill = function (parent) {
-      var logo = parent.appendChild(make("a", "rail-logo"));
-      logo.href = "#";
-      var img = logo.appendChild(make("img"));
-      img.src = "img/logo.png";
-      img.alt = "tweak: back to the top";
-      img.width = 480;
-      img.height = 120;
-      var mid = parent.appendChild(make("div", "rail-mid"));
-      var list = mid.appendChild(make("ol", "stops")), links = [];
-      for (var s = 0; s < stops.length; s++) {
-        var link = make("a");
-        link.href = "#" + stops[s].id;
-        link.appendChild(make("i"));
-        link.appendChild(make("span", "", stops[s].getAttribute("data-stop")));
-        list.appendChild(make("li")).appendChild(link);
-        links.push(link);
-      }
-      linkSets.push(links);
-      if (topButton) {
-        var join = parent.appendChild(make("a", "button rail-join"));
-        join.href = topButton.href;
-        join.appendChild(make("span", "", topButton.textContent));
-        parent.appendChild(make("p", "rail-note", "Free in beta. For iPhone with iOS 18 or later."));
-      }
-    };
-
-    // What a section looks like: its background, its text colour, and whether that
-    // makes it dark, pink or light.
-    var lookOf = function (section) {
-      var look = window.getComputedStyle(section);
+  // The menu across the top. The top screen and every section get their own copy of
+  // it, pinned to the screen and shown only over that part of the page (see style.css),
+  // each with that part's background and text colour, so the menu changes colour
+  // exactly where the page does. The link for the section you are in is marked. This
+  // works with or without movement.
+  var topBar = document.querySelector(".top");
+  if (topBar) {
+    // What a part of the page looks like: its background, its text colour, and whether
+    // that makes it dark, pink or light.
+    var lookOf = function (part) {
+      var look = window.getComputedStyle(part);
       var bg = look.backgroundColor, rgb = bg.match(/[\d.]+/g);
       if (!rgb || (rgb.length > 3 && +rgb[3] === 0)) { bg = "#fff"; rgb = [255, 255, 255]; }
       var light = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
       var pinkish = +rgb[0] > 200 && +rgb[1] < 120 && +rgb[2] > 200;
       return { bg: bg, ink: look.color, tone: pinkish ? "pink" : light < 0.4 ? "dark" : "light" };
     };
-
-    var panel = make("div", "rail-panel toned");
-    panel.id = "rail-panel";
-    fill(panel);
-    var open = function (yes) {
-      panel.classList.toggle("open", yes);
-      for (var i = 0; i < rails.length; i++) rails[i].opener.setAttribute("aria-expanded", yes ? "true" : "false");
-    };
-
-    var parts = main.querySelectorAll("main > section:not(.get)");
-    var rails = [];
+    var parts = document.querySelectorAll(".hero, main > section"), bars = [];
     for (var p = 0; p < parts.length; p++) {
+      var bar = p === 0 ? topBar : topBar.cloneNode(true);
       var look = lookOf(parts[p]);
-      var clip = make("div", "rail-clip toned");
-      clip.setAttribute("data-tone", look.tone);
-      clip.style.setProperty("--rail-ink", look.ink);
-      clip.style.setProperty("--rail-bg", look.bg);
-      var rail = clip.appendChild(make("nav", "rail"));
-      rail.setAttribute("aria-label", "Sections of this page");
-      var opener = rail.appendChild(make("button", "rail-open"));
-      opener.type = "button";
-      opener.setAttribute("aria-expanded", "false");
-      opener.setAttribute("aria-controls", "rail-panel");
-      opener.setAttribute("aria-label", "Show the sections of this page");
-      var pipRow = opener.appendChild(make("span", "pips")), pips = [];
-      for (var q = 0; q < stops.length; q++) pips.push(pipRow.appendChild(make("i")));
-      pipSets.push(pips);
-      heres.push(opener.appendChild(make("span", "here")));
-      opener.addEventListener("click", function (e) {
-        e.stopPropagation();
-        open(!panel.classList.contains("open"));
-      });
-      fill(rail.appendChild(make("div", "rail-box")));
+      bar.style.setProperty("--top-bg", look.bg);
+      bar.style.setProperty("--top-ink", look.ink);
+      bar.setAttribute("data-tone", look.tone);
+      var clip = document.createElement("div");
+      clip.className = "top-clip";
+      clip.appendChild(bar);
       parts[p].insertBefore(clip, parts[p].firstChild);
-      rails.push({ section: parts[p], rail: rail, opener: opener, look: look });
+      bars.push({ part: parts[p], bar: bar, links: bar.querySelectorAll(".top-links a") });
     }
-    document.body.appendChild(panel);
-    main.classList.add("railed");
+    root.classList.add("tops");
 
-    panel.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
-    document.addEventListener("click", function (e) { if (!panel.contains(e.target)) open(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
-
-    var at = -1, live = -2;
+    var targets = [], first = bars[0].links;
+    for (var t = 0; t < first.length; t++) {
+      targets.push(document.getElementById(first[t].getAttribute("href").slice(1)));
+    }
+    var at = -2, live = -2;
     var place = function () {
-      // Which section of the list you are in.
-      var line = window.innerHeight * 0.3, now = 0;
-      for (var i = 0; i < stops.length; i++) {
-        if (stops[i].getBoundingClientRect().top <= line) now = i;
+      var height = topBar.offsetHeight;
+      // Which link's section you are in.
+      var line = height + window.innerHeight * 0.25, now = -1;
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i] && targets[i].getBoundingClientRect().top <= line) now = i;
       }
       if (now !== at) {
         at = now;
-        var name = stops[now].getAttribute("data-stop");
-        for (var h = 0; h < heres.length; h++) heres[h].textContent = name;
-        for (var m = 0; m < stops.length; m++) {
-          var state = m < now ? "past" : m === now ? "cur" : "";
-          for (var a = 0; a < linkSets.length; a++) {
-            linkSets[a][m].className = state;
-            if (m === now) linkSets[a][m].setAttribute("aria-current", "true");
-            else linkSets[a][m].removeAttribute("aria-current");
+        for (var b = 0; b < bars.length; b++) {
+          for (var m = 0; m < bars[b].links.length; m++) {
+            bars[b].links[m].classList.toggle("cur", m === now);
+            if (m === now) bars[b].links[m].setAttribute("aria-current", "true");
+            else bars[b].links[m].removeAttribute("aria-current");
           }
-          for (var b = 0; b < pipSets.length; b++) pipSets[b][m].className = state;
         }
       }
-      // Only the copy beside the middle of the screen can be reached by keyboard or
-      // read out, so the list is met once, not once for every section. The phone's
-      // panel wears that section's colours.
-      var mid = window.innerHeight / 2, beside = -1;
-      for (var r = 0; r < rails.length; r++) {
-        var edge = rails[r].section.getBoundingClientRect();
-        if (edge.top <= mid && edge.bottom > mid) beside = r;
+      // Only the copy now at the top of the screen can be reached by keyboard or read
+      // out, so the menu is met once, not once for every section.
+      var mid = height / 2, top = -1;
+      for (var k = 0; k < bars.length; k++) {
+        var edge = bars[k].part.getBoundingClientRect();
+        if (edge.top <= mid && edge.bottom > mid) top = k;
       }
-      if (beside !== live) {
-        live = beside;
-        for (var k = 0; k < rails.length; k++) rails[k].rail.inert = k !== beside;
-        if (beside < 0) open(false);
-        else {
-          panel.style.setProperty("--rail-bg", rails[beside].look.bg);
-          panel.style.setProperty("--rail-ink", rails[beside].look.ink);
-          panel.setAttribute("data-tone", rails[beside].look.tone);
+      if (top !== live) {
+        live = top;
+        for (var n = 0; n < bars.length; n++) bars[n].bar.inert = n !== top;
+      }
+      // The logo and the links fade while something on the page is behind them.
+      if (top >= 0) {
+        root.classList.toggle("logo-hid", covered(bars[top].bar.querySelector(".top-logo")));
+        root.classList.toggle("links-hid", covered(bars[top].bar.querySelector(".top-links")));
+      }
+    };
+    // Is any of the page's own content behind this part of the menu? Looks at a grid of
+    // points across it. A section's bare background does not count.
+    var bare = { SECTION: 1, MAIN: 1, HEADER: 1, BODY: 1, HTML: 1 };
+    var covered = function (piece) {
+      if (!piece || !document.elementsFromPoint) return false;
+      var box = piece.getBoundingClientRect();
+      if (!box.width) return false;
+      for (var x = 0; x <= 6; x++) {
+        for (var y = 0; y <= 2; y++) {
+          var under = document.elementsFromPoint(box.left + box.width * x / 6, box.top - 4 + (box.height + 8) * y / 2);
+          for (var u = 0; u < under.length; u++) {
+            var el = under[u];
+            if (el.closest(".top-clip")) continue;
+            if (bare[el.tagName] || el.className === "wrap" || el.className === "hero-body") break;
+            return true;
+          }
         }
       }
+      return false;
     };
     window.addEventListener("scroll", place, { passive: true });
     window.addEventListener("resize", place);
